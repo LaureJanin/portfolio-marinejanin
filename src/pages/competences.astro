@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import profil from '../data/profil.json';
+---
+
+<Base titre="Compétences">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Compétences</p>
+      <h2>Outils et méthodes</h2>
+      <div style="margin-top:3rem">
+        {profil.competences.map((c) => (
+          <div class="skill" style={`--w:${c.niveau}%`}>
+            <div class="row"><span>{c.nom}</span><span class="muted">{c.niveau}%</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

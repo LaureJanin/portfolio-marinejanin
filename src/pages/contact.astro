@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import profil from '../data/profil.json';
+---
+
+<Base titre="Contact">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Parlons de vos données</h2>
+      <p class="muted">Une question, un projet, une opportunité ? Écrivez-moi.</p>
+      <p><a href={`mailto:${profil.email}`}>{profil.email}</a></p>
+      <p><a href={profil.linkedin}>LinkedIn</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import profil from '../data/profil.json';
+
+const { titre, description = profil.accroche } = Astro.props;
+const pageTitle = titre ? `${titre} · ${profil.nom}` : `${profil.nom} · ${profil.metier}`;
+const liens = [
+  ['/projets', 'Projets'],
+  ['/competences', 'Compétences'],
+  ['/parcours', 'Parcours'],
+  ['/contact', 'Contact'],
+];
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+    <script is:inline>
+      const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">{profil.nom}</a>
+        <nav>
+          {liens.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <button id="theme" aria-label="Changer de thème">◐</button>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site">
+      <div class="wrap">© {new Date().getFullYear()} {profil.nom}</div>
+    </footer>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        localStorage.setItem('theme', t);
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+          const el = e.target as HTMLElement;
+          if (el.dataset.count) countUp(el, Number(el.dataset.count));
+        }
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.reveal, .curve, .skill, [data-count]').forEach((el) => io.observe(el));
+
+      function countUp(el: HTMLElement, to: number) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return (el.textContent = String(to));
+        const start = performance.now();
+        const step = (now: number) => {
+          const p = Math.min((now - start) / 1200, 1);
+          el.textContent = String(Math.round(to * (1 - (1 - p) ** 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    </script>
+  </body>
+</html>

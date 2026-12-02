@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import profil from '../data/profil.json';
+---
+
+<Base titre="Parcours">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Parcours</p>
+      <h2>Expériences et formation</h2>
+      <div class="timeline" style="margin-top:3rem">
+        {profil.parcours.map((p) => (
+          <div class="step reveal">
+            <div class="when">{p.periode}</div>
+            <h3>{p.titre}</h3>
+            <div class="muted">{p.lieu}</div>
+            <p>{p.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
