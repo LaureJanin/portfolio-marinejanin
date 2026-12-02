@@ -10,8 +10,19 @@ const t = ui[lang];
 
 const projets = await getProjets(lang);
 const [prenom, ...reste] = profil.nom.split(' ');
-const points = [[0, 170], [130, 150], [260, 160], [400, 100], [540, 110], [680, 50], [800, 30]];
-const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+const lisse = (ys: number[]) => {
+  const pts = ys.map((y, i) => [(i * 800) / (ys.length - 1), y]);
+  return pts.reduce((d, [x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    const [px, py] = pts[i - 1];
+    const cx = (px + x) / 2;
+    return `${d} C${cx} ${py}, ${cx} ${y}, ${x} ${y}`;
+  }, '');
+};
+const serie = [190, 176, 182, 150, 158, 115, 124, 72, 52];
+const base = [205, 200, 196, 190, 188, 176, 170, 156, 146];
+const ligne = lisse(serie);
+const dernier = [800, serie[serie.length - 1]];
 ---
 
 <Base lang={lang} route="home">
@@ -20,17 +31,19 @@ const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
       <p class="eyebrow">{profil.metier}</p>
       <h1>{prenom} <em>{reste.join(' ')}</em></h1>
       <p class="lead">{profil.accroche}</p>
-      <svg class="curve" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="curve" viewBox="0 -10 800 250" aria-hidden="true">
         <defs>
           <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="var(--accent)" stop-opacity="0.25" />
+            <stop offset="0" stop-color="var(--accent)" stop-opacity="0.28" />
             <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
           </linearGradient>
         </defs>
-        {[50, 100, 150].map((y) => <line class="grid" x1="0" x2="800" y1={y} y2={y} />)}
-        <path class="area" d={`${ligne} L800 200 L0 200 Z`} />
+        {[40, 100, 160, 220].map((y) => <line class="grid" x1="0" x2="800" y1={y} y2={y} />)}
+        <path class="base" d={lisse(base)} />
+        <path class="area" d={`${ligne} L800 240 L0 240 Z`} />
         <path class="line" pathLength="1" d={ligne} />
-        {points.slice(1).map(([x, y], i) => <circle cx={x} cy={y} r="5" style={`--i:${i}`} />)}
+        <circle class="pulse" cx={dernier[0]} cy={dernier[1]} r="14" />
+        <circle class="end" cx={dernier[0]} cy={dernier[1]} r="6" />
       </svg>
       <div class="stats">
         {profil.chiffres.map((c) => (

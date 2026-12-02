@@ -61,12 +61,18 @@ footer.site { padding: 3rem 0; border-top: 1px solid var(--line); color: var(--m
 .hero { padding-top: 5rem; position: relative; overflow-x: clip; }
 .hero::before { content: ''; position: absolute; inset: -10rem -10rem auto auto; width: 40rem; height: 40rem; background: radial-gradient(closest-side, var(--soft), transparent); pointer-events: none; }
 .hero .lead { max-width: 34rem; font-size: 1.15rem; color: var(--muted); }
-.curve { width: 100%; height: 220px; margin-top: 3rem; overflow: visible; }
+.curve { width: 100%; height: auto; margin-top: 3rem; overflow: visible; }
+.curve .base { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: 0.5; }
 .curve .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: none; stroke-dashoffset: 0; }
 .curve .area { fill: url(#fade); stroke: none; opacity: 0; transition: opacity 1.5s ease 1.2s; }
 .curve.in .area { opacity: 1; }
-.curve circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2; opacity: 0; transition: opacity 0.5s; }
-.curve.in circle { opacity: 1; transition-delay: calc(var(--i) * 0.35s + 0.6s); }
+.curve circle { opacity: 0; transition: opacity 0.5s 2.2s; }
+.curve.in circle { opacity: 1; }
+.curve .end { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+.curve .pulse { fill: var(--accent); }
+.curve.in .pulse { animation: pulse 2.5s ease-out 2.4s infinite; }
+@keyframes pulse { 0% { opacity: 0.35; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.4); } }
+.curve circle { transform-box: fill-box; transform-origin: center; }
 .curve path.line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.5s ease; }
 .curve.in path.line { stroke-dashoffset: 0; }
 .stats { display: flex; gap: 3rem; margin-top: 2rem; }
@@ -118,6 +124,7 @@ footer.site { padding: 3rem 0; border-top: 1px solid var(--line); color: var(--m
   .curve path.line { stroke-dashoffset: 0; }
   .skill .bar i, .skillcard .bar i { width: 100%; }
   .curve circle, .curve .area { opacity: 1; }
+  .curve .pulse { animation: none; }
 }
 
 /* Cartes */
