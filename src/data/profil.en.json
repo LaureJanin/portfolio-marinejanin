@@ -172,5 +172,23 @@
       "fin": 2026.9,
       "type": "data"
     }
+  ],
+  "jalons": [
+    {
+      "annee": "2011",
+      "label": "Marketing research"
+    },
+    {
+      "annee": "2013",
+      "label": "Apave · marketing and research"
+    },
+    {
+      "annee": "2021",
+      "label": "Data Analyst"
+    },
+    {
+      "annee": "2026",
+      "label": "Senior Data Analyst"
+    }
   ]
 }

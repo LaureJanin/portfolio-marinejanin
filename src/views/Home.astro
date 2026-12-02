@@ -10,19 +10,18 @@ const t = ui[lang];
 
 const projets = await getProjets(lang);
 const [prenom, ...reste] = profil.nom.split(' ');
-const lisse = (ys: number[]) => {
-  const pts = ys.map((y, i) => [(i * 800) / (ys.length - 1), y]);
-  return pts.reduce((d, [x, y], i) => {
-    if (!i) return `M${x} ${y}`;
-    const [px, py] = pts[i - 1];
-    const cx = (px + x) / 2;
-    return `${d} C${cx} ${py}, ${cx} ${y}, ${x} ${y}`;
-  }, '');
-};
-const serie = [190, 176, 182, 150, 158, 115, 124, 72, 52];
-const base = [205, 200, 196, 190, 188, 176, 170, 156, 146];
-const ligne = lisse(serie);
-const dernier = [800, serie[serie.length - 1]];
+// Trajectoire : [année, hauteur]. Les étapes (jalons) pointent vers ces points par leur index.
+const [debut, fin] = [2011, 2026.9];
+const trajet = [[2011, 200], [2013, 185], [2016, 172], [2017, 160], [2020, 150], [2021, 118], [2022, 100], [2024, 80], [2026.7, 45]];
+const jalonsIdx = [0, 1, 5, 8];
+const pts = trajet.map(([a, y]) => [((a - debut) / (fin - debut)) * 800, y]);
+const ligne = pts.reduce((d, [x, y], i) => {
+  if (!i) return `M${x} ${y}`;
+  const cx = (pts[i - 1][0] + x) / 2;
+  return `${d} C${cx} ${pts[i - 1][1]}, ${cx} ${y}, ${x} ${y}`;
+}, '');
+const jalons = jalonsIdx.map((idx, k) => ({ ...profil.jalons[k], x: pts[idx][0], y: pts[idx][1] }));
+const dernier = jalons[jalons.length - 1];
 ---
 
 <Base lang={lang} route="home">
@@ -31,20 +30,26 @@ const dernier = [800, serie[serie.length - 1]];
       <p class="eyebrow">{profil.metier}</p>
       <h1>{prenom} <em>{reste.join(' ')}</em></h1>
       <p class="lead">{profil.accroche}</p>
-      <svg class="curve" viewBox="0 -10 800 250" aria-hidden="true">
-        <defs>
-          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="var(--accent)" stop-opacity="0.28" />
-            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        {[40, 100, 160, 220].map((y) => <line class="grid" x1="0" x2="800" y1={y} y2={y} />)}
-        <path class="base" d={lisse(base)} />
-        <path class="area" d={`${ligne} L800 240 L0 240 Z`} />
-        <path class="line" pathLength="1" d={ligne} />
-        <circle class="pulse" cx={dernier[0]} cy={dernier[1]} r="14" />
-        <circle class="end" cx={dernier[0]} cy={dernier[1]} r="6" />
-      </svg>
+      <div class="curvebox">
+        <svg class="curve" viewBox="0 -10 800 250" aria-hidden="true">
+          <defs>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity="0.28" />
+              <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          {[40, 100, 160, 220].map((y) => <line class="grid" x1="0" x2="800" y1={y} y2={y} />)}
+          <path class="area" d={`${ligne} L${dernier.x} 240 L0 240 Z`} />
+          <path class="line" pathLength="1" d={ligne} />
+          {jalons.map((j, i) => <circle class="ms" cx={j.x} cy={j.y} r="6" style={`--d:${[0.2, 0.6, 1.9, 2.5][i]}s`} />)}
+          <circle class="pulse" cx={dernier.x} cy={dernier.y} r="14" />
+        </svg>
+        {jalons.map((j, i) => (
+          <div class={`jalon ${i === 0 ? 'first' : i === 1 ? 'below' : i === jalons.length - 1 ? 'last' : ''}`} style={`left:${j.x / 8}%;top:${((j.y + 10) / 250) * 100}%;--d:${[0.2, 0.6, 1.9, 2.5][i]}s`}>
+            <b>{j.annee}</b><span>{j.label}</span>
+          </div>
+        ))}
+      </div>
       <div class="stats">
         {profil.chiffres.map((c) => (
           <div class="stat"><b data-count={c.valeur}>0</b><span>{c.label}</span></div>
