@@ -62,7 +62,7 @@ const courant = Astro.url.pathname;
           if (el.dataset.count) countUp(el, Number(el.dataset.count));
         }
       }, { threshold: 0.3 });
-      document.querySelectorAll('.reveal, .curve, .skill, [data-count]').forEach((el) => io.observe(el));
+      document.querySelectorAll('.reveal, .curve, .skill, .gantt, [data-count]').forEach((el) => io.observe(el));
 
       function countUp(el: HTMLElement, to: number) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return (el.textContent = String(to));

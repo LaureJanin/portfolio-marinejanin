@@ -5,6 +5,9 @@ import { profils, ui, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const profil = profils[lang];
 const t = ui[lang];
+const [min, max] = [2011, 2027];
+const pct = (n: number) => ((n - min) / (max - min)) * 100;
+const annees = [2011, 2015, 2019, 2023];
 const blocs = [profil.parcours, profil.formation];
 ---
 
@@ -13,6 +16,25 @@ const blocs = [profil.parcours, profil.formation];
     <div class="wrap">
       <p class="eyebrow">{t.nav.experience}</p>
       <h2 set:html={t.experienceTitle} />
+      <div class="gantt" style="margin-top:3rem">
+        <p class="eyebrow">{t.career}</p>
+        <div class="legend">
+          <span><i class="dot etudes"></i>{t.careerLegend[0]}</span>
+          <span><i class="dot data"></i>{t.careerLegend[1]}</span>
+        </div>
+        {profil.carriere.map((c, i) => (
+          <div class="grow">
+            <span class="glabel">{c.nom}</span>
+            <div class="gtrack">
+              <i class={`gbar ${c.type}`} style={`left:${pct(c.debut)}%;width:${pct(c.fin) - pct(c.debut)}%;--i:${i}`}></i>
+            </div>
+          </div>
+        ))}
+        <div class="grow">
+          <span class="glabel"></span>
+          <div class="gtrack axis">{annees.map((a) => <span style={`left:${pct(a)}%`}>{a}</span>)}</div>
+        </div>
+      </div>
       {blocs.map((items, i) => (
         <>
           {i === 1 && <h2 style="margin-top:4rem"><em>{t.education}</em></h2>}
@@ -28,6 +50,8 @@ const blocs = [profil.parcours, profil.formation];
           </div>
         </>
       ))}
+      <h2 style="margin-top:4rem"><em>{t.interests}</em></h2>
+      <div>{profil.interets.map((o) => <span class="chip big">{o}</span>)}</div>
     </div>
   </section>
 </Base>

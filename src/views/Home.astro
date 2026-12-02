@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Dashboard from '../components/Dashboard.tsx';
 import { profils, ui, path, type Lang } from '../i18n';
+import { getProjets } from '../projets';
 
 const { lang } = Astro.props as { lang: Lang };
 const profil = profils[lang];
 const t = ui[lang];
 
+const projets = await getProjets(lang);
 const [prenom, ...reste] = profil.nom.split(' ');
 const points = [[0, 170], [130, 150], [260, 160], [400, 100], [540, 110], [680, 50], [800, 30]];
 const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
@@ -38,6 +40,13 @@ const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
     </div>
   </section>
 
+  <section style="padding:2rem 0">
+    <div class="wrap reveal">
+      <p class="eyebrow">{t.tools}</p>
+      <div>{profil.outilsPhares.map((o) => <span class="chip big">{o}</span>)}</div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap reveal">
       <p class="eyebrow">{t.what}</p>
@@ -48,6 +57,23 @@ const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
           <div class="card"><h3><span>0{i + 1}</span>{p.titre}</h3><p>{p.texte}</p></div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow">{t.recent}</p>
+      <h2 set:html={t.recentTitle} />
+      <div class="cards">
+        {projets.map(({ entry: p, slug }, i) => (
+          <a class="card" href={path(lang, 'projects', slug)} style="text-decoration:none">
+            <h3><span>0{i + 1}</span>{p.data.titre}</h3>
+            <p>{p.data.resume}</p>
+            <p class="tags" style="margin-top:1rem">{p.data.outils.join(' · ')}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1.5rem"><a href={path(lang, 'projects')}>{t.seeAll}</a></p>
     </div>
   </section>
 

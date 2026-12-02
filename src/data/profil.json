@@ -117,5 +117,60 @@
       "titre": "Explorer",
       "texte": "Analyses ad hoc, KPI et dashboards pour répondre à des questions concrètes."
     }
+  ],
+  "outilsPhares": [
+    "SQL",
+    "Python",
+    "PySpark",
+    "Databricks",
+    "Apache Airflow",
+    "Apache Superset",
+    "Power BI",
+    "Tableau",
+    "AWS Athena"
+  ],
+  "interets": [
+    "Boxe française",
+    "Ski",
+    "Voyages",
+    "Cuisine"
+  ],
+  "carriere": [
+    {
+      "nom": "Lizeo",
+      "debut": 2011,
+      "fin": 2012,
+      "type": "etudes"
+    },
+    {
+      "nom": "Éditions Kreaten",
+      "debut": 2012,
+      "fin": 2013,
+      "type": "etudes"
+    },
+    {
+      "nom": "Apave",
+      "debut": 2013,
+      "fin": 2020,
+      "type": "etudes"
+    },
+    {
+      "nom": "Wild Code School",
+      "debut": 2020,
+      "fin": 2021,
+      "type": "data"
+    },
+    {
+      "nom": "Addev Materials",
+      "debut": 2021,
+      "fin": 2021.9,
+      "type": "data"
+    },
+    {
+      "nom": "Bedrock",
+      "debut": 2022.2,
+      "fin": 2026.9,
+      "type": "data"
+    }
   ]
 }
