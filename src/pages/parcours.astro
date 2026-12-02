@@ -14,7 +14,18 @@ import profil from '../data/profil.json';
             <div class="when">{p.periode}</div>
             <h3>{p.titre}</h3>
             <div class="muted">{p.lieu}</div>
-            <p>{p.description}</p>
+            {p.description && <p>{p.description}</p>}
+          </div>
+        ))}
+      </div>
+      <h2 style="margin-top:4rem">Formation</h2>
+      <div class="timeline" style="margin-top:3rem">
+        {profil.formation.map((p) => (
+          <div class="step reveal">
+            <div class="when">{p.periode}</div>
+            <h3>{p.titre}</h3>
+            <div class="muted">{p.lieu}</div>
+            {p.description && <p>{p.description}</p>}
           </div>
         ))}
       </div>

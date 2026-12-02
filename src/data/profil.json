@@ -1,25 +1,35 @@
 {
   "nom": "Marine Janin",
-  "metier": "Data analyste",
-  "accroche": "Je transforme des données brutes en décisions claires.",
-  "intro": "Je conçois des analyses et des tableaux de bord qui aident les équipes à comprendre ce qui se passe, et à choisir quoi faire ensuite.",
-  "email": "marine@example.com",
-  "linkedin": "https://www.linkedin.com/in/",
+  "metier": "Senior Data Analyst",
+  "accroche": "Des données fiables pour répondre à des questions concrètes.",
+  "intro": "Mon métier ne s'arrête pas à l'analyse : je participe à la construction des données, je m'assure de leur fiabilité et je les explore pour éclairer les décisions.",
+  "lieu": "Métropole de Lyon",
+  "email": "marine.janin1@gmail.com",
+  "linkedin": "https://linkedin.com/in/marinejanin",
   "chiffres": [
-    { "valeur": 5, "label": "années d'expérience" },
-    { "valeur": 12, "label": "tableaux de bord livrés" }
+    { "valeur": 15, "label": "ans d'expérience" },
+    { "valeur": 5, "label": "ans en data" }
   ],
   "competences": [
-    { "nom": "SQL", "niveau": 90 },
-    { "nom": "Power BI / Tableau", "niveau": 85 },
-    { "nom": "Python (pandas)", "niveau": 75 },
-    { "nom": "Excel avancé", "niveau": 90 },
-    { "nom": "Statistiques", "niveau": 70 },
-    { "nom": "Data storytelling", "niveau": 80 }
+    { "nom": "Langages", "outils": "SQL, Python, PySpark" },
+    { "nom": "Data visualisation", "outils": "Apache Superset, Power BI, Tableau, Looker Studio" },
+    { "nom": "Data processing & big data", "outils": "Databricks, Apache Spark, Pandas" },
+    { "nom": "Cloud", "outils": "AWS Athena" },
+    { "nom": "Orchestration & infrastructure", "outils": "Apache Airflow, Terraform" },
+    { "nom": "Versioning", "outils": "Git, GitHub" },
+    { "nom": "IA & automatisation", "outils": "Claude, Cursor, skills IA, automatisation de workflows" }
   ],
   "parcours": [
-    { "periode": "2023 – aujourd'hui", "titre": "Data analyste", "lieu": "Entreprise à compléter", "description": "Description courte de la mission." },
-    { "periode": "2021 – 2023", "titre": "Poste précédent", "lieu": "Entreprise à compléter", "description": "Description courte de la mission." },
-    { "periode": "2019 – 2021", "titre": "Master / formation", "lieu": "École à compléter", "description": "Spécialité, mention éventuelle." }
+    { "periode": "Mai 2026 – aujourd'hui", "titre": "Senior Data Analyst", "lieu": "Bedrock · Streaming Technology", "description": "Responsable du domaine Streaming & Ads : performance du player vidéo, qualité de l'expérience de visionnage et diffusion publicitaire." },
+    { "periode": "Mars 2022 – avril 2026", "titre": "Data Analyst", "lieu": "Bedrock · Streaming Technology", "description": "Analyses ad hoc, data marts et data warehouses, définition de KPI et dashboards, data quality et backfills, formations internes à la data." },
+    { "periode": "2021", "titre": "Data Analyst", "lieu": "Addev Materials", "description": "Identification des besoins métier et des KPI, refonte des modèles et dashboards Power BI, participation aux flux ELT." },
+    { "periode": "2013 – 2020", "titre": "Marketing et études", "lieu": "Apave", "description": "Responsable études marketing, puis chef de produit marketing : études de satisfaction et NPS, analyse des performances commerciales de 90 agences." },
+    { "periode": "2012 – 2013", "titre": "Marketing", "lieu": "Éditions Kreaten", "description": "" },
+    { "periode": "2011 – 2012", "titre": "Études marketing", "lieu": "Lizeo Online Media Group", "description": "Analyse de trafic et du parcours utilisateur." }
+  ],
+  "formation": [
+    { "periode": "2020 – 2021", "titre": "Formation Data Analyst", "lieu": "Wild Code School", "description": "" },
+    { "periode": "2012 – 2014", "titre": "Master Manager d'entreprise ou centre de profit", "lieu": "IFAG", "description": "Spécialisation web-marketing." },
+    { "periode": "2011 – 2012", "titre": "Licence professionnelle Chargé d'études statistiques", "lieu": "IUT Lumière Lyon 2", "description": "" }
   ]
 }
