@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { profils, ui, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const profil = profils[lang];
+const t = ui[lang];
+const blocs = [profil.parcours, profil.formation];
+---
+
+<Base titre={t.nav.experience} lang={lang} route="experience">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">{t.nav.experience}</p>
+      <h2 set:html={t.experienceTitle} />
+      {blocs.map((items, i) => (
+        <>
+          {i === 1 && <h2 style="margin-top:4rem"><em>{t.education}</em></h2>}
+          <div class="timeline" style="margin-top:3rem">
+            {items.map((p) => (
+              <div class="step reveal">
+                <div class="when">{p.periode}</div>
+                <h3>{p.titre}</h3>
+                <div class="muted">{p.lieu}</div>
+                {p.description && <p>{p.description}</p>}
+              </div>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

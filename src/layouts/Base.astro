@@ -1,25 +1,27 @@
 ---
 import '../styles/global.css';
-import profil from '../data/profil.json';
+import { profils, ui, path, type Lang, type Route } from '../i18n';
 
-const { titre, description = profil.accroche } = Astro.props;
+const { titre, description, lang = 'fr', route = 'home', id } = Astro.props as {
+  titre?: string; description?: string; lang?: Lang; route?: Route; id?: string;
+};
+const profil = profils[lang];
+const t = ui[lang];
+const autre: Lang = lang === 'fr' ? 'en' : 'fr';
 const pageTitle = titre ? `${titre} · ${profil.nom}` : `${profil.nom} · ${profil.metier}`;
-const liens = [
-  ['/projets', 'Projets'],
-  ['/competences', 'Compétences'],
-  ['/parcours', 'Parcours'],
-  ['/contact', 'Contact'],
-];
-const path = Astro.url.pathname;
+const liens = (['projects', 'skills', 'experience', 'contact'] as Route[]).map((k) => [path(lang, k), t.nav[k as keyof typeof t.nav]]);
+const courant = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? profil.accroche} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={lang} href={Astro.url.pathname} />
+    <link rel="alternate" hreflang={autre} href={path(autre, route, id)} />
     <title>{pageTitle}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,10 +34,11 @@ const path = Astro.url.pathname;
   <body>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/">{profil.nom}</a>
+        <a class="brand" href={path(lang, 'home')}>{profil.nom}</a>
         <nav>
-          {liens.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
-          <button id="theme" aria-label="Changer de thème">◐</button>
+          {liens.map(([href, label]) => <a href={href} aria-current={courant.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <a class="lang" href={path(autre, route, id)} hreflang={autre} lang={autre} title={t.otherLabel}>{t.other}</a>
+          <button id="theme" aria-label={t.theme}>◐</button>
         </nav>
       </div>
     </header>

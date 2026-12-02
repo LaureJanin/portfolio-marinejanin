@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { profils, ui, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const profil = profils[lang];
+const t = ui[lang];
+---
+
+<Base titre={t.nav.contact} lang={lang} route="contact">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{t.nav.contact}</p>
+      <h1 style="font-size:clamp(2.5rem,7vw,4.5rem)" set:html={t.contactTitle} />
+      <p class="lead">{t.contactText}</p>
+      <a class="button" href={`mailto:${profil.email}`}>{t.mail}</a>
+      <div class="cards">
+        <a class="card" href={`mailto:${profil.email}`} style="text-decoration:none">
+          <h3><span>✉</span>E-mail</h3>
+          <p>{profil.email}</p>
+        </a>
+        <a class="card" href={profil.linkedin} style="text-decoration:none">
+          <h3><span>in</span>LinkedIn</h3>
+          <p>{t.seeProfile}</p>
+        </a>
+        <div class="card">
+          <h3><span>◎</span>{t.location}</h3>
+          <p>{profil.lieu}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,6 +1,7 @@
 ---
 # MODÈLE : copier ce fichier, le renommer (ex: analyse-ventes.md, sans accent ni espace)
 # et remplacer le contenu. Les fichiers qui commencent par "_" ne sont pas publiés.
+# Version anglaise : même nom de fichier dans le dossier "en" (src/content/projects/en).
 titre: "Titre du projet"
 resume: "Une phrase qui résume le projet et son résultat."
 annee: 2024

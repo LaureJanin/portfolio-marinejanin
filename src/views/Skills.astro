@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { profils, ui, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const profil = profils[lang];
+const t = ui[lang];
+---
+
+<Base titre={t.nav.skills} lang={lang} route="skills">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">{t.nav.skills}</p>
+      <h2 set:html={t.skillsTitle} />
+      <div class="cards">
+        {profil.competences.map((c) => (
+          <div class="card skillcard">
+            <div class="bar"><i></i></div>
+            <h3>{c.nom}</h3>
+            <div>{c.outils.split(', ').map((o) => <span class="chip">{o}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

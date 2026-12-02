@@ -1,0 +1,11 @@
+---
+import Project from '../../../views/Project.astro';
+import { getProjets } from '../../../projets';
+
+export async function getStaticPaths() {
+  return (await getProjets('en')).map(({ entry, slug }) => ({ params: { id: slug }, props: { entry, slug } }));
+}
+const { entry, slug } = Astro.props;
+---
+
+<Project lang="en" entry={entry} slug={slug} />

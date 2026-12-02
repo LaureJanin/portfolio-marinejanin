@@ -1,0 +1,40 @@
+{
+  "nom": "Marine Janin",
+  "metier": "Senior Data Analyst",
+  "accroche": "Reliable data to answer concrete questions.",
+  "intro": "My job goes beyond analysis: I help build the data, make sure it can be trusted, and explore it to inform decisions.",
+  "lieu": "Greater Lyon area, France",
+  "email": "marine.janin1@gmail.com",
+  "linkedin": "https://linkedin.com/in/marinejanin",
+  "chiffres": [
+    { "valeur": 15, "label": "years of experience" },
+    { "valeur": 5, "label": "years in data" }
+  ],
+  "piliers": [
+    { "titre": "Build", "texte": "Aggregations, data marts and data warehouses that meet business needs." },
+    { "titre": "Make reliable", "texte": "Quality checks, inconsistency detection and historical backfills." },
+    { "titre": "Explore", "texte": "Ad hoc analyses, KPIs and dashboards to answer concrete questions." }
+  ],
+  "competences": [
+    { "nom": "Languages", "outils": "SQL, Python, PySpark" },
+    { "nom": "Data visualization", "outils": "Apache Superset, Power BI, Tableau, Looker Studio" },
+    { "nom": "Data processing & big data", "outils": "Databricks, Apache Spark, Pandas" },
+    { "nom": "Cloud", "outils": "AWS Athena" },
+    { "nom": "Orchestration & infrastructure", "outils": "Apache Airflow, Terraform" },
+    { "nom": "Versioning", "outils": "Git, GitHub" },
+    { "nom": "AI & automation", "outils": "Claude, Cursor, AI skills, workflow automation" }
+  ],
+  "parcours": [
+    { "periode": "May 2026 – present", "titre": "Senior Data Analyst", "lieu": "Bedrock · Streaming Technology", "description": "Owner of the Streaming & Ads domain: video player performance, viewing experience quality and ad delivery." },
+    { "periode": "March 2022 – April 2026", "titre": "Data Analyst", "lieu": "Bedrock · Streaming Technology", "description": "Ad hoc analyses, data marts and data warehouses, KPI and dashboard definition, data quality and backfills, internal data training." },
+    { "periode": "2021", "titre": "Data Analyst", "lieu": "Addev Materials", "description": "Identifying business needs and KPIs, redesigning Power BI models and dashboards, contributing to ELT pipelines." },
+    { "periode": "2013 – 2020", "titre": "Marketing and research", "lieu": "Apave", "description": "Marketing research manager, then marketing product manager: satisfaction surveys and NPS, sales performance analysis for 90 branches." },
+    { "periode": "2012 – 2013", "titre": "Marketing", "lieu": "Éditions Kreaten", "description": "" },
+    { "periode": "2011 – 2012", "titre": "Marketing research", "lieu": "Lizeo Online Media Group", "description": "Traffic and user journey analysis." }
+  ],
+  "formation": [
+    { "periode": "2020 – 2021", "titre": "Data Analyst program", "lieu": "Wild Code School", "description": "" },
+    { "periode": "2012 – 2014", "titre": "Master's in Business or Profit Center Management", "lieu": "IFAG", "description": "Web marketing specialization." },
+    { "periode": "2011 – 2012", "titre": "Professional bachelor's in Statistical Studies", "lieu": "IUT Lumière Lyon 2", "description": "" }
+  ]
+}

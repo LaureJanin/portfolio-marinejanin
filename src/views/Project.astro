@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ui, path, type Lang } from '../i18n';
+
+const { lang, entry, slug } = Astro.props;
+const t = ui[lang as Lang];
+const { Content } = await render(entry);
+---
+
+<Base titre={entry.data.titre} description={entry.data.resume} lang={lang} route="projects" id={slug}>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow"><a href={path(lang, 'projects')}>{t.back}</a></p>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">{entry.data.titre}</h1>
+      <p class="tags">{entry.data.annee} · {entry.data.outils.join(' · ')}</p>
+      {entry.data.image && <img class="cover" src={entry.data.image} alt={entry.data.imageAlt ?? entry.data.titre} />}
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+</Base>

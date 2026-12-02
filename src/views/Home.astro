@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Dashboard from '../components/Dashboard.tsx';
+import { profils, ui, path, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const profil = profils[lang];
+const t = ui[lang];
+
+const [prenom, ...reste] = profil.nom.split(' ');
+const points = [[0, 170], [130, 150], [260, 160], [400, 100], [540, 110], [680, 50], [800, 30]];
+const ligne = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+---
+
+<Base lang={lang} route="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{profil.metier}</p>
+      <h1>{prenom} <em>{reste.join(' ')}</em></h1>
+      <p class="lead">{profil.accroche}</p>
+      <svg class="curve" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--accent)" stop-opacity="0.25" />
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        {[50, 100, 150].map((y) => <line class="grid" x1="0" x2="800" y1={y} y2={y} />)}
+        <path class="area" d={`${ligne} L800 200 L0 200 Z`} />
+        <path class="line" pathLength="1" d={ligne} />
+        {points.slice(1).map(([x, y], i) => <circle cx={x} cy={y} r="5" style={`--i:${i}`} />)}
+      </svg>
+      <div class="stats">
+        {profil.chiffres.map((c) => (
+          <div class="stat"><b data-count={c.valeur}>0</b><span>{c.label}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow">{t.what}</p>
+      <h2 set:html={t.whatTitle} />
+      <p class="muted">{profil.intro}</p>
+      <div class="cards">
+        {profil.piliers.map((p, i) => (
+          <div class="card"><h3><span>0{i + 1}</span>{p.titre}</h3><p>{p.texte}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow">{t.preview}</p>
+      <h2 set:html={t.dashTitle} />
+      <Dashboard lang={lang} client:visible />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <div class="cta">
+        <h2 set:html={t.ctaTitle} />
+        <p class="muted">{t.ctaText}</p>
+        <a class="button" href={path(lang, 'contact')}>{t.ctaButton}</a>
+      </div>
+    </div>
+  </section>
+</Base>

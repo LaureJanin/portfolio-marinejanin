@@ -1,15 +1,17 @@
 import { useState } from 'react';
+import { ui, type Lang } from '../i18n';
 
-const mois = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
 const donnees: Record<string, number[]> = {
   Web: [42, 45, 50, 48, 55, 60, 52, 47, 58, 63, 66, 72],
   Mobile: [30, 33, 31, 38, 41, 44, 49, 51, 46, 48, 53, 57],
   TV: [22, 20, 25, 24, 27, 26, 30, 28, 31, 35, 34, 38],
-  Tablette: [35, 38, 36, 41, 43, 47, 45, 50, 52, 49, 55, 58],
+  Tablet: [35, 38, 36, 41, 43, 47, 45, 50, 52, 49, 55, 58],
 };
 const regions = Object.keys(donnees);
 
-export default function Dashboard() {
+export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
+  const d = ui[lang].dash;
+  const mois = d.months;
   const [actives, setActives] = useState<string[]>(regions);
   const serie = mois.map((_, i) => actives.reduce((s, r) => s + donnees[r][i], 0));
   const total = serie.reduce((a, b) => a + b, 0);
@@ -22,18 +24,18 @@ export default function Dashboard() {
     <div className="dash">
       <div className="dash-head">
         <div className="kpi">
-          <b>{total.toLocaleString('fr-FR')} M</b>
-          <span>Lectures vidéo sur l'année</span>
+          <b>{total.toLocaleString(lang)} M</b>
+          <span>{d.kpi}</span>
         </div>
         <div className="chips">
           {regions.map((r) => (
             <button key={r} aria-pressed={actives.includes(r)} onClick={() => toggle(r)}>
-              {r}
+              {r === 'Tablet' ? d.tablet : r}
             </button>
           ))}
         </div>
       </div>
-      <svg viewBox="0 0 600 200" role="img" aria-label="Lectures vidéo mensuelles">
+      <svg viewBox="0 0 600 200" role="img" aria-label={d.aria}>
         {serie.map((v, i) => {
           const h = (v / max) * 170;
           return (
@@ -46,7 +48,7 @@ export default function Dashboard() {
           );
         })}
       </svg>
-      <p className="note">Données fictives, à titre de démonstration. Cliquez sur les supports pour filtrer.</p>
+      <p className="note">{d.note}</p>
     </div>
   );
 }
