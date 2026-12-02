@@ -7,12 +7,13 @@ import profil from '../data/profil.json';
   <section>
     <div class="wrap">
       <p class="eyebrow">Compétences</p>
-      <h2>Outils et technologies</h2>
-      <div style="margin-top:3rem">
+      <h2>Outils et <em>technologies</em></h2>
+      <div class="cards">
         {profil.competences.map((c) => (
-          <div class="skill" style="--w:100%">
-            <div class="row"><span>{c.nom}</span><span class="muted">{c.outils}</span></div>
+          <div class="card skillcard">
             <div class="bar"><i></i></div>
+            <h3>{c.nom}</h3>
+            <div>{c.outils.split(', ').map((o) => <span class="chip">{o}</span>)}</div>
           </div>
         ))}
       </div>

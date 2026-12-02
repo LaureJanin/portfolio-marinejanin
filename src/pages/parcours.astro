@@ -7,7 +7,7 @@ import profil from '../data/profil.json';
   <section>
     <div class="wrap">
       <p class="eyebrow">Parcours</p>
-      <h2>Expériences et formation</h2>
+      <h2>Expériences et <em>formation</em></h2>
       <div class="timeline" style="margin-top:3rem">
         {profil.parcours.map((p) => (
           <div class="step reveal">
@@ -18,7 +18,7 @@ import profil from '../data/profil.json';
           </div>
         ))}
       </div>
-      <h2 style="margin-top:4rem">Formation</h2>
+      <h2 style="margin-top:4rem"><em>Formation</em></h2>
       <div class="timeline" style="margin-top:3rem">
         {profil.formation.map((p) => (
           <div class="step reveal">

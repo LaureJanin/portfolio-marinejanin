@@ -9,14 +9,17 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
   <section>
     <div class="wrap">
       <p class="eyebrow">Projets</p>
-      <h2>Études de cas</h2>
+      <h2>Études de <em>cas</em></h2>
       <ul class="projects" style="margin-top:3rem">
-        {projets.map((p) => (
+        {projets.map((p, i) => (
           <li>
             <a href={`/projets/${p.id}`}>
-              <h3>{p.data.titre}</h3>
-              <p class="muted" style="margin:0 0 0.5rem">{p.data.resume}</p>
-              <span class="tags">{p.data.annee} · {p.data.outils.join(' · ')}</span>
+              <div>
+                <h3><span class="num">0{i + 1}</span>{p.data.titre}</h3>
+                <p class="muted" style="margin:0 0 0.5rem">{p.data.resume}</p>
+                <span class="tags">{p.data.annee} · {p.data.outils.join(' · ')}</span>
+              </div>
+              <span class="arrow">→</span>
             </a>
           </li>
         ))}
