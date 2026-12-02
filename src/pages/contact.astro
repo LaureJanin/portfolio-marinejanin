@@ -4,13 +4,26 @@ import profil from '../data/profil.json';
 ---
 
 <Base titre="Contact">
-  <section>
+  <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
-      <h2>Parlons de vos <em>données</em></h2>
-      <p class="muted">Une question, un projet, une opportunité ? Écrivez-moi.</p>
-      <p><a href={`mailto:${profil.email}`}>{profil.email}</a></p>
-      <p><a href={profil.linkedin}>LinkedIn</a></p>
+      <h1 style="font-size:clamp(2.5rem,7vw,4.5rem)">Parlons de vos <em>données</em></h1>
+      <p class="lead">Une question, un projet, une opportunité ? Écrivez-moi, je réponds avec plaisir.</p>
+      <a class="button" href={`mailto:${profil.email}`}>Écrire un e-mail</a>
+      <div class="cards">
+        <a class="card" href={`mailto:${profil.email}`} style="text-decoration:none">
+          <h3><span>✉</span>E-mail</h3>
+          <p>{profil.email}</p>
+        </a>
+        <a class="card" href={profil.linkedin} style="text-decoration:none">
+          <h3><span>in</span>LinkedIn</h3>
+          <p>Voir mon profil</p>
+        </a>
+        <div class="card">
+          <h3><span>◎</span>Localisation</h3>
+          <p>{profil.lieu}</p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
