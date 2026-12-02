@@ -27,9 +27,14 @@ const dernier = jalons[jalons.length - 1];
 <Base lang={lang} route="home">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">{profil.metier}</p>
-      <h1>{prenom} <em>{reste.join(' ')}</em></h1>
-      <p class="lead">{profil.accroche}</p>
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">{profil.metier}</p>
+          <h1>{prenom} <em>{reste.join(' ')}</em></h1>
+          <p class="lead">{profil.accroche}</p>
+        </div>
+        <img class="portrait" src="/marine.jpg" alt={profil.nom} width="260" height="260" />
+      </div>
       <div class="curvebox">
         <svg class="curve" viewBox="0 -10 800 250" aria-hidden="true">
           <defs>

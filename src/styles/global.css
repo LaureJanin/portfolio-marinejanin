@@ -178,3 +178,7 @@ nav a.lang:hover { border-color: var(--accent); }
 @media (max-width: 600px) { .jalon span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .jalon { opacity: 1; } .curve .ms { opacity: 1; } }
 .jalon.below { transform: translate(-20%, 16px); }
+
+.hero-top { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+.portrait { width: 260px; height: 300px; object-fit: cover; object-position: 40% 25%; border-radius: 999px 999px 24px 24px; box-shadow: 14px 14px 0 var(--soft); }
+@media (max-width: 700px) { .hero-top { grid-template-columns: 1fr; } .portrait { order: -1; width: 140px; height: 160px; box-shadow: 8px 8px 0 var(--soft); } }
