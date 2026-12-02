@@ -107,15 +107,25 @@ footer.site { padding: 3rem 0; border-top: 1px solid var(--line); color: var(--m
 .dash { border: 1px solid var(--line); padding: 1.5rem; }
 .dash-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.chips button { font: inherit; font-size: 0.85rem; background: none; border: 1px solid var(--line); color: var(--muted); padding: 0.25rem 0.9rem; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
+.chips button { font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid var(--line); color: var(--muted); padding: 0.25rem 0.9rem; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
 .chips button:hover { color: var(--fg); border-color: var(--fg); }
-.chips button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.kpi b { font: 400 2.5rem/1 var(--serif); color: var(--accent); }
-.kpi span { display: block; font-size: 0.85rem; color: var(--muted); }
+.chips button[aria-pressed='true'] { color: var(--fg); border-color: var(--fg); }
+.chips button[aria-pressed='false'] { opacity: 0.5; }
+.chips button i { width: 10px; height: 10px; border-radius: 50%; }
+.chips button small { color: var(--muted); font-size: 0.8rem; }
+.dash-body { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: center; }
+.dash h4 { margin: 0 0 0.75rem; font: 500 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .dash svg { width: 100%; height: auto; display: block; }
-.dash rect { fill: var(--accent); opacity: 0.85; transition: y 0.6s ease, height 0.6s ease; }
-.dash rect:hover { opacity: 1; }
+.dash circle.seg { fill: none; stroke-width: 22; transition: stroke-dasharray 0.6s ease, stroke-dashoffset 0.6s ease, opacity 0.2s; }
+.dash rect { transition: y 0.6s ease, height 0.6s ease, opacity 0.2s; }
 .dash text { fill: var(--muted); font: 11px var(--sans); }
+.dash .total { fill: var(--fg); font: 400 30px var(--serif); }
+.dash .grid { stroke: var(--line); }
+.p0 { fill: var(--accent); stroke: var(--accent); background: var(--accent); }
+.p1 { fill: color-mix(in srgb, var(--accent) 60%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 60%, var(--bg)); background: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
+.p2 { fill: color-mix(in srgb, var(--accent) 32%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 32%, var(--bg)); background: color-mix(in srgb, var(--accent) 32%, var(--bg)); }
+.p3 { fill: var(--muted); stroke: var(--muted); background: var(--muted); opacity: 0.6; }
+@media (max-width: 700px) { .dash-body { grid-template-columns: 1fr; } .dash-pie { max-width: 220px; margin: 0 auto; } }
 .note { font-size: 0.8rem; color: var(--muted); margin: 1rem 0 0; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -47,10 +47,12 @@ export const ui = {
     location: 'Localisation',
     dash: {
       months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
-      kpi: "Lectures vidéo sur l'année",
+      kpi: 'lectures vidéo',
       aria: 'Lectures vidéo mensuelles',
       note: 'Données fictives, à titre de démonstration. Cliquez sur les supports pour filtrer.',
-      tablet: 'Tablette',
+      labels: ['Web', 'Mobile', 'TV', 'Tablette'],
+      share: "Répartition sur l'année",
+      trend: 'Évolution mensuelle',
     },
   },
   en: {
@@ -85,10 +87,12 @@ export const ui = {
     location: 'Location',
     dash: {
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      kpi: 'Video plays over the year',
+      kpi: 'video plays',
       aria: 'Monthly video plays',
       note: 'Fictional data, for demonstration only. Click on the platforms to filter.',
-      tablet: 'Tablet',
+      labels: ['Web', 'Mobile', 'TV', 'Tablet'],
+      share: 'Share over the year',
+      trend: 'Monthly trend',
     },
   },
 };
