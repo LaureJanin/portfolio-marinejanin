@@ -37,7 +37,7 @@ const blocs = [profil.parcours, profil.formation];
       </div>
       {blocs.map((items, i) => (
         <>
-          {i === 1 && <h2 style="margin-top:4rem"><em>{t.education}</em></h2>}
+          {i === 1 && <h2 style="margin-top:3rem"><em>{t.education}</em></h2>}
           <div class="timeline" style="margin-top:3rem">
             {items.map((p) => (
               <div class="step reveal">
@@ -50,7 +50,7 @@ const blocs = [profil.parcours, profil.formation];
           </div>
         </>
       ))}
-      <h2 style="margin-top:4rem"><em>{t.interests}</em></h2>
+      <h2 style="margin-top:3rem"><em>{t.interests}</em></h2>
       <div>{profil.interets.map((o) => <span class="chip big">{o}</span>)}</div>
     </div>
   </section>
