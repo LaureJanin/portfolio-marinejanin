@@ -105,7 +105,18 @@ footer.site { padding: 3rem 0; border-top: 1px solid var(--line); color: var(--m
 
 /* Dashboard */
 .dash { border: 1px solid var(--line); padding: 1.5rem; }
+.dash-title { margin: 0 0 1.25rem; font: 400 1.35rem var(--serif); color: var(--fg); }
+.dash-filters { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.dash-filter-block { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.dash-filter-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; min-width: 10rem; }
 .dash-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.chips button.chip-action { border-style: dashed; opacity: 1; }
+.chips button.chip-action:hover { border-style: solid; }
+.dash-legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-bottom: 1rem; font-size: 0.85rem; color: var(--fg); }
+.dash-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.dash-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dash-tip { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-bottom: 1rem; padding: 0.65rem 0.9rem; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; font-size: 0.85rem; color: var(--fg); }
+.dash-tip strong { font-weight: 500; }
 .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .chips button { font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid var(--line); color: var(--muted); padding: 0.25rem 0.9rem; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
 .chips button:hover { color: var(--fg); border-color: var(--fg); }
