@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { ui, type Lang } from '../i18n';
 
 // Lectures mensuelles fictives (en dizaines de millions) : Web, Mobile, TV, Tablette
@@ -20,7 +20,7 @@ const liveRatio = (plateforme: number, mois: number) => {
 };
 
 type Ventilation = 'device' | 'content';
-type Tip = { mois: string; cat: string; val: number; totalMois: number; cls: string };
+type Tip = { mois: string; cat: string; val: number; totalMois: number; x: number; y: number };
 
 function toggleSelection(selected: number[], index: number, count: number) {
   if (selected.length === count) return [index];
@@ -33,8 +33,14 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
   const [plateformes, setPlateformes] = useState<number[]>([0, 1, 2, 3]);
   const [types, setTypes] = useState<number[]>([0, 1]);
   const [ventilation, setVentilation] = useState<Ventilation>('device');
-  const [survol, setSurvol] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
+
+  const showTip = (payload: Omit<Tip, 'x' | 'y'>, e: ReactMouseEvent) => {
+    setTip({ ...payload, x: e.clientX, y: e.clientY });
+  };
+  const moveTip = (e: ReactMouseEvent) => {
+    setTip((t) => (t ? { ...t, x: e.clientX, y: e.clientY } : null));
+  };
 
   const fmt = (n: number) => Math.round(n * 0.1).toLocaleString(lang);
   const fmtK = (n: number) => Math.round(n * 100_000).toLocaleString(lang);
@@ -74,7 +80,6 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
   const total = somme(segments.map((s) => s.total));
   const parMois = d.months.map((_, m) => somme(segments.map((s) => s.monthly[m])));
   const haut = Math.ceil(Math.max(...parMois, 1) / 30) * 30;
-  const faded = (key: string) => (survol !== null && survol !== key ? 0.25 : 1);
 
   let cumul = 0;
   const arcs = segments.map((s) => {
@@ -169,20 +174,6 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
             ))}
           </div>
 
-          {tip && (
-            <div className="dash-tip" role="status">
-              <strong>
-                {tip.mois} · {tip.cat}
-              </strong>
-              <span>
-                {d.tooltipPlays} : {fmtK(tip.val)}
-              </span>
-              <span>
-                {d.tooltipMonthTotal} : {fmtK(tip.totalMois)}
-              </span>
-            </div>
-          )}
-
           <div className="dash-body">
             <div className="dash-pie">
               <h4>{d.share}</h4>
@@ -197,9 +188,20 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
                       r={R}
                       strokeDasharray={`${a.len} ${C - a.len}`}
                       strokeDashoffset={a.offset}
-                      style={{ opacity: faded(segments[i].key) * (segments[i].cls === 'p3' ? 0.6 : 1) }}
-                      onMouseEnter={() => setSurvol(segments[i].key)}
-                      onMouseLeave={() => setSurvol(null)}
+                      style={{ opacity: segments[i].cls === 'p3' ? 0.6 : 1 }}
+                      onMouseEnter={(e) =>
+                        showTip(
+                          {
+                            mois: d.share,
+                            cat: segments[i].label,
+                            val: segments[i].total,
+                            totalMois: total,
+                          },
+                          e,
+                        )
+                      }
+                      onMouseMove={moveTip}
+                      onMouseLeave={() => setTip(null)}
                     >
                       <title>{`${segments[i].label} : ${fmt(segments[i].total)} M`}</title>
                     </circle>
@@ -243,15 +245,10 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
                             y={y}
                             width={W / 12 - 12}
                             height={h}
-                            style={{ opacity: faded(seg.key) * (seg.cls === 'p3' ? 0.6 : 1) }}
-                            onMouseEnter={() => {
-                              setSurvol(seg.key);
-                              setTip({ mois, cat: seg.label, val, totalMois, cls: seg.cls });
-                            }}
-                            onMouseLeave={() => {
-                              setSurvol(null);
-                              setTip(null);
-                            }}
+                            style={{ opacity: seg.cls === 'p3' ? 0.6 : 1 }}
+                            onMouseEnter={(e) => showTip({ mois, cat: seg.label, val, totalMois }, e)}
+                            onMouseMove={moveTip}
+                            onMouseLeave={() => setTip(null)}
                           >
                             <title>{`${mois} · ${seg.label} · ${fmtK(val)} · ${d.tooltipMonthTotal} : ${fmtK(totalMois)}`}</title>
                           </rect>
@@ -267,6 +264,24 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
             </div>
           </div>
         </>
+      )}
+
+      {tip && (
+        <div
+          className="dash-float-tip"
+          role="tooltip"
+          style={{ left: tip.x, top: tip.y }}
+        >
+          <b>
+            {tip.mois} · {tip.cat}
+          </b>
+          <span>
+            {d.tooltipPlays} : {fmtK(tip.val)}
+          </span>
+          <span>
+            {d.tooltipMonthTotal} : {fmtK(tip.totalMois)}
+          </span>
+        </div>
       )}
 
       <p className="note">{d.note}</p>
