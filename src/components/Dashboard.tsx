@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ui, type Lang } from '../i18n';
 
 // Lectures mensuelles fictives (en dizaines de millions) : Web, Mobile, TV, Tablette
@@ -9,100 +9,266 @@ const donnees = [
   [30, 33, 31, 38, 41, 44, 49, 51, 46, 48, 53, 57],
 ];
 const somme = (a: number[]) => a.reduce((x, y) => x + y, 0);
-const totaux = donnees.map(somme);
 
 const R = 60;
 const C = 2 * Math.PI * R;
 const [X0, W, Y0, H] = [40, 560, 190, 170];
 
+const liveRatio = (plateforme: number, mois: number) => {
+  const base = [0.42, 0.38, 0.52, 0.45][plateforme];
+  return Math.min(0.72, Math.max(0.28, base + ((mois + plateforme) % 5) * 0.02 - 0.04));
+};
+
+type Ventilation = 'device' | 'content';
+type Tip = { mois: string; cat: string; val: number; totalMois: number; cls: string };
+
+function toggleSelection(selected: number[], index: number, count: number) {
+  if (selected.length === count) return [index];
+  if (selected.includes(index)) return selected.length > 1 ? selected.filter((x) => x !== index) : selected;
+  return [...selected, index];
+}
+
 export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
   const d = ui[lang].dash;
-  const [actifs, setActifs] = useState([0, 1, 2, 3]);
-  const [survol, setSurvol] = useState<number | null>(null);
+  const [plateformes, setPlateformes] = useState<number[]>([0, 1, 2, 3]);
+  const [types, setTypes] = useState<number[]>([0, 1]);
+  const [ventilation, setVentilation] = useState<Ventilation>('device');
+  const [survol, setSurvol] = useState<string | null>(null);
+  const [tip, setTip] = useState<Tip | null>(null);
 
-  const toggle = (i: number) =>
-    setActifs((a) => (a.includes(i) ? (a.length > 1 ? a.filter((x) => x !== i) : a) : [...a, i]));
-
-  const total = somme(actifs.map((i) => totaux[i]));
-  const parMois = d.months.map((_, m) => somme(actifs.map((i) => donnees[i][m])));
-  const haut = Math.ceil(Math.max(...parMois) / 30) * 30;
   const fmt = (n: number) => Math.round(n * 0.1).toLocaleString(lang);
-  const faded = (i: number) => (survol !== null && survol !== i ? 0.25 : 1);
+  const fmtK = (n: number) => Math.round(n * 100_000).toLocaleString(lang);
+
+  const segments = useMemo(() => {
+    const rows: { key: string; label: string; cls: string; total: number; monthly: number[] }[] = [];
+
+    if (ventilation === 'device') {
+      plateformes.forEach((p) => {
+        const monthly = types.reduce(
+          (acc, t) => {
+            donnees[p].forEach((v, m) => {
+              const live = v * liveRatio(p, m);
+              acc[m] += t === 0 ? live : v - live;
+            });
+            return acc;
+          },
+          Array(12).fill(0) as number[],
+        );
+        rows.push({ key: `d${p}`, label: d.labels[p], cls: `p${p}`, total: somme(monthly), monthly });
+      });
+    } else {
+      types.forEach((t) => {
+        const monthly = Array(12).fill(0) as number[];
+        plateformes.forEach((p) => {
+          donnees[p].forEach((v, m) => {
+            const live = v * liveRatio(p, m);
+            monthly[m] += t === 0 ? live : v - live;
+          });
+        });
+        rows.push({ key: `t${t}`, label: d.contentLabels[t], cls: t === 0 ? 'p0' : 'p2', total: somme(monthly), monthly });
+      });
+    }
+    return rows;
+  }, [ventilation, plateformes, types, d.labels, d.contentLabels]);
+
+  const total = somme(segments.map((s) => s.total));
+  const parMois = d.months.map((_, m) => somme(segments.map((s) => s.monthly[m])));
+  const haut = Math.ceil(Math.max(...parMois, 1) / 30) * 30;
+  const faded = (key: string) => (survol !== null && survol !== key ? 0.25 : 1);
 
   let cumul = 0;
-  const arcs = donnees.map((_, i) => {
-    const len = actifs.includes(i) ? (totaux[i] / total) * C : 0;
-    const arc = { len: Math.max(len - 2, 0), offset: -cumul };
+  const arcs = segments.map((s) => {
+    const len = total > 0 ? (s.total / total) * C : 0;
+    const arc = { len: Math.max(len - (segments.length > 1 ? 2 : 0), 0), offset: -cumul };
     cumul += len;
     return arc;
   });
 
+  const legend = ventilation === 'device'
+    ? plateformes.map((p) => ({ key: `d${p}`, label: d.labels[p], cls: `p${p}` }))
+    : types.map((t) => ({ key: `t${t}`, label: d.contentLabels[t], cls: t === 0 ? 'p0' : 'p2' }));
+
   return (
     <div className="dash">
-      <div className="dash-head">
-        <div className="chips">
-          {d.labels.map((nom, i) => (
-            <button
-              key={nom}
-              aria-pressed={actifs.includes(i)}
-              onClick={() => toggle(i)}
-              onMouseEnter={() => setSurvol(i)}
-              onMouseLeave={() => setSurvol(null)}
-            >
-              <i className={`p${i}`} />
-              {nom}
-              <small>{actifs.includes(i) ? `${Math.round((totaux[i] / total) * 100)} %` : '–'}</small>
-            </button>
-          ))}
-        </div>
-      </div>
+      <h3 className="dash-title">{d.analysisTitle}</h3>
 
-      <div className="dash-body">
-        <div className="dash-pie">
-          <h4>{d.share}</h4>
-          <svg viewBox="0 0 160 160" role="img" aria-label={d.share}>
-            <g transform="rotate(-90 80 80)">
-              {arcs.map((a, i) => (
-                <circle key={i} className={`seg p${i}`} cx="80" cy="80" r={R} strokeDasharray={`${a.len} ${C - a.len}`} strokeDashoffset={a.offset} style={{ opacity: faded(i) * (i === 3 ? 0.6 : 1) }}>
-                  <title>{`${d.labels[i]} : ${fmt(totaux[i])} M`}</title>
-                </circle>
-              ))}
-            </g>
-            <text className="total" x="80" y="82" textAnchor="middle">{fmt(total)} M</text>
-            <text x="80" y="100" textAnchor="middle">{d.kpi}</text>
-          </svg>
-        </div>
-
-        <div className="dash-bars">
-          <h4>{d.trend}</h4>
-          <svg viewBox="0 0 600 210" role="img" aria-label={d.aria}>
-            {[0, 1 / 3, 2 / 3, 1].map((f) => (
-              <g key={f}>
-                <line className="grid" x1={X0} x2={X0 + W} y1={Y0 - f * H} y2={Y0 - f * H} />
-                <text x={X0 - 8} y={Y0 - f * H + 4} textAnchor="end">{fmt(haut * f)}</text>
-              </g>
+      <div className="dash-filters">
+        <div className="dash-filter-block">
+          <span className="dash-filter-label">{d.platformFilter}</span>
+          <div className="chips">
+            {d.labels.map((nom, i) => (
+              <button
+                key={nom}
+                type="button"
+                aria-pressed={plateformes.includes(i)}
+                onClick={() => setPlateformes((sel) => toggleSelection(sel, i, d.labels.length))}
+              >
+                <i className={`p${i}`} />
+                {nom}
+              </button>
             ))}
-            {d.months.map((mois, m) => {
-              let base = 0;
-              return (
-                <g key={mois}>
-                  {donnees.map((serie, i) => {
-                    const h = actifs.includes(i) ? (serie[m] / haut) * H : 0;
-                    const y = Y0 - base - h;
-                    base += h;
-                    return (
-                      <rect key={i} className={`p${i}`} x={X0 + m * (W / 12) + 6} y={y} width={W / 12 - 12} height={h} style={{ opacity: faded(i) * (i === 3 ? 0.6 : 1) }}>
-                        <title>{`${mois} · ${d.labels[i]} : ${(serie[m] * 0.1).toLocaleString(lang, { maximumFractionDigits: 1 })} M`}</title>
-                      </rect>
-                    );
-                  })}
-                  <text x={X0 + m * (W / 12) + W / 24} y={Y0 + 18} textAnchor="middle">{mois}</text>
-                </g>
-              );
-            })}
-          </svg>
+            <button type="button" className="chip-action" onClick={() => setPlateformes([0, 1, 2, 3])}>
+              {d.all}
+            </button>
+            <button
+              type="button"
+              className="chip-action"
+              onClick={() =>
+                setPlateformes((sel) => {
+                  const inv = [0, 1, 2, 3].filter((i) => !sel.includes(i));
+                  return inv.length ? inv : sel;
+                })
+              }
+            >
+              {d.invert}
+            </button>
+          </div>
+        </div>
+
+        <div className="dash-filter-block">
+          <span className="dash-filter-label">{d.contentFilter}</span>
+          <div className="chips">
+            {d.contentLabels.map((nom, i) => (
+              <button
+                key={nom}
+                type="button"
+                aria-pressed={types.includes(i)}
+                onClick={() => setTypes((sel) => toggleSelection(sel, i, d.contentLabels.length))}
+              >
+                <i className={i === 0 ? 'p0' : 'p2'} />
+                {nom}
+              </button>
+            ))}
+            <button type="button" className="chip-action" onClick={() => setTypes([0, 1])}>
+              {d.all}
+            </button>
+          </div>
         </div>
       </div>
+
+      <div className="dash-ventilation">
+        <p className="dash-ventilation-lead">{d.ventilateBy}</p>
+        <div className="chips chips-segmented" role="group" aria-label={d.ventilateBy}>
+          <button type="button" aria-pressed={ventilation === 'device'} onClick={() => setVentilation('device')}>
+            {d.ventilateDevice}
+          </button>
+          <button type="button" aria-pressed={ventilation === 'content'} onClick={() => setVentilation('content')}>
+            {d.ventilateContent}
+          </button>
+        </div>
+      </div>
+
+      {total > 0 && (
+        <>
+          <div className="dash-legend" aria-hidden={false}>
+            {legend.map((item) => (
+              <span key={item.key}>
+                <i className={item.cls} />
+                {item.label}
+              </span>
+            ))}
+          </div>
+
+          {tip && (
+            <div className="dash-tip" role="status">
+              <strong>
+                {tip.mois} · {tip.cat}
+              </strong>
+              <span>
+                {d.tooltipPlays} : {fmtK(tip.val)}
+              </span>
+              <span>
+                {d.tooltipMonthTotal} : {fmtK(tip.totalMois)}
+              </span>
+            </div>
+          )}
+
+          <div className="dash-body">
+            <div className="dash-pie">
+              <h4>{d.share}</h4>
+              <svg viewBox="0 0 160 160" role="img" aria-label={d.share}>
+                <g transform="rotate(-90 80 80)">
+                  {arcs.map((a, i) => (
+                    <circle
+                      key={segments[i].key}
+                      className={`seg ${segments[i].cls}`}
+                      cx="80"
+                      cy="80"
+                      r={R}
+                      strokeDasharray={`${a.len} ${C - a.len}`}
+                      strokeDashoffset={a.offset}
+                      style={{ opacity: faded(segments[i].key) * (segments[i].cls === 'p3' ? 0.6 : 1) }}
+                      onMouseEnter={() => setSurvol(segments[i].key)}
+                      onMouseLeave={() => setSurvol(null)}
+                    >
+                      <title>{`${segments[i].label} : ${fmt(segments[i].total)} M`}</title>
+                    </circle>
+                  ))}
+                </g>
+                <text className="total" x="80" y="82" textAnchor="middle">
+                  {fmt(total)} M
+                </text>
+                <text x="80" y="100" textAnchor="middle">
+                  {d.kpi}
+                </text>
+              </svg>
+            </div>
+
+            <div className="dash-bars">
+              <h4>{d.trend}</h4>
+              <svg viewBox="0 0 600 210" role="img" aria-label={d.aria}>
+                {[0, 1 / 3, 2 / 3, 1].map((f) => (
+                  <g key={f}>
+                    <line className="grid" x1={X0} x2={X0 + W} y1={Y0 - f * H} y2={Y0 - f * H} />
+                    <text x={X0 - 8} y={Y0 - f * H + 4} textAnchor="end">
+                      {fmt(haut * f)}
+                    </text>
+                  </g>
+                ))}
+                {d.months.map((mois, m) => {
+                  let base = 0;
+                  const totalMois = parMois[m];
+                  return (
+                    <g key={mois}>
+                      {segments.map((seg) => {
+                        const val = seg.monthly[m];
+                        const h = (val / haut) * H;
+                        const y = Y0 - base - h;
+                        base += h;
+                        return (
+                          <rect
+                            key={seg.key}
+                            className={seg.cls}
+                            x={X0 + m * (W / 12) + 6}
+                            y={y}
+                            width={W / 12 - 12}
+                            height={h}
+                            style={{ opacity: faded(seg.key) * (seg.cls === 'p3' ? 0.6 : 1) }}
+                            onMouseEnter={() => {
+                              setSurvol(seg.key);
+                              setTip({ mois, cat: seg.label, val, totalMois, cls: seg.cls });
+                            }}
+                            onMouseLeave={() => {
+                              setSurvol(null);
+                              setTip(null);
+                            }}
+                          >
+                            <title>{`${mois} · ${seg.label} · ${fmtK(val)} · ${d.tooltipMonthTotal} : ${fmtK(totalMois)}`}</title>
+                          </rect>
+                        );
+                      })}
+                      <text x={X0 + m * (W / 12) + W / 24} y={Y0 + 18} textAnchor="middle">
+                        {mois}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+        </>
+      )}
+
       <p className="note">{d.note}</p>
     </div>
   );
