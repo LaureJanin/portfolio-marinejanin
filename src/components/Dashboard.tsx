@@ -144,25 +144,17 @@ export default function Dashboard({ lang = 'fr' }: { lang?: Lang }) {
             </button>
           </div>
         </div>
+      </div>
 
-        <div className="dash-filter-block">
-          <span className="dash-filter-label">{d.ventilateBy}</span>
-          <div className="chips">
-            <button
-              type="button"
-              aria-pressed={ventilation === 'device'}
-              onClick={() => setVentilation('device')}
-            >
-              {d.ventilateDevice}
-            </button>
-            <button
-              type="button"
-              aria-pressed={ventilation === 'content'}
-              onClick={() => setVentilation('content')}
-            >
-              {d.ventilateContent}
-            </button>
-          </div>
+      <div className="dash-ventilation">
+        <p className="dash-ventilation-lead">{d.ventilateBy}</p>
+        <div className="chips chips-segmented" role="group" aria-label={d.ventilateBy}>
+          <button type="button" aria-pressed={ventilation === 'device'} onClick={() => setVentilation('device')}>
+            {d.ventilateDevice}
+          </button>
+          <button type="button" aria-pressed={ventilation === 'content'} onClick={() => setVentilation('content')}>
+            {d.ventilateContent}
+          </button>
         </div>
       </div>
 
